@@ -67,9 +67,9 @@ Selected long-form articles on AI assistants, decision systems, and ethics:
 
 <div align="center">
   <a href="https://github.com/mpieniak01">
-    <img src="https://github-readme-stats-eight-theta.vercel.app/api?username=mpieniak01&show_icons=true&theme=tokyonight&hide_border=true" height="180" alt="Stats" />
+    <img src="https://github-stats-extended.vercel.app/api?username=mpieniak01&show_icons=true&theme=tokyonight&hide_border=true" height="180" alt="Stats" />
   </a>
   <a href="https://github.com/mpieniak01">
-    <img src="https://github-readme-stats-eight-theta.vercel.app/api/top-langs/?username=mpieniak01&layout=compact&theme=tokyonight&hide_border=true&langs_count=6" height="180" alt="Langs" />
+    <img src="https://github-stats-extended.vercel.app/api/top-langs/?username=mpieniak01&layout=compact&theme=tokyonight&hide_border=true&langs_count=6" height="180" alt="Langs" />
   </a>
 </div>
