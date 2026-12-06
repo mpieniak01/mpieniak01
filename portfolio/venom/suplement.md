@@ -2,7 +2,7 @@
 
 [Przegląd architektury](README.md) prowadzi przez platformę, moduły i urządzenie. Suplement opisuje wykonanie poleceń, połączenia, zależności kodu oraz tekstową rozmowę Direct jako studium jednej funkcji.
 
-[Pobierz suplement w PDF](https://github.com/mpieniak01/mpieniak01/releases/download/venom-portfolio-pl-2026-12-06/venom-suplement-inzynierski.pdf)
+[Pobierz suplement w PDF](https://github.com/mpieniak01/mpieniak01/releases/download/venom-portfolio-pl-2026-12-06-v2/venom-suplement-inzynierski.pdf)
 
 ## Panel i granice systemu
 

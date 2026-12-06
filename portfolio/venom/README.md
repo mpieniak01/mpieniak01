@@ -8,9 +8,9 @@ Projekt bada, jak połączyć modele i narzędzia w system, którego działanie 
 
 | Dokument | Zakres | PDF |
 | --- | --- | --- |
-| [Przegląd techniczny](#przegląd-architektury) | Czym jest Venom, jak współpracuje z Rider-Pi i jak dzielą odpowiedzialność. | [Pobierz PDF (12 stron)](https://github.com/mpieniak01/mpieniak01/releases/download/venom-portfolio-pl-2026-12-06/venom-rider-pi-przeglad.pdf) |
-| [Suplement inżynierski](suplement.md) | Ścieżki wykonania, integracje, zależności rdzenia i studium Direct. | [Pobierz PDF (15 stron)](https://github.com/mpieniak01/mpieniak01/releases/download/venom-portfolio-pl-2026-12-06/venom-suplement-inzynierski.pdf) |
-| [Jak Venom kontroluje jakość zmian](ci.md) | Testy lokalne, kontrole na GitHubie i studium PR #648. | [Pobierz PDF (6 stron)](https://github.com/mpieniak01/mpieniak01/releases/download/venom-portfolio-pl-2026-12-06/venom-ci.pdf) |
+| [Przegląd techniczny](#przegląd-architektury) | Czym jest Venom, jak współpracuje z Rider-Pi i jak dzielą odpowiedzialność. | [Pobierz PDF (12 stron)](https://github.com/mpieniak01/mpieniak01/releases/download/venom-portfolio-pl-2026-12-06-v2/venom-rider-pi-przeglad.pdf) |
+| [Suplement inżynierski](suplement.md) | Ścieżki wykonania, integracje, zależności rdzenia i studium Direct. | [Pobierz PDF (15 stron)](https://github.com/mpieniak01/mpieniak01/releases/download/venom-portfolio-pl-2026-12-06-v2/venom-suplement-inzynierski.pdf) |
+| [Jak Venom kontroluje jakość zmian](ci.md) | Testy lokalne, kontrole na GitHubie i studium PR #648. | [Pobierz PDF (6 stron)](https://github.com/mpieniak01/mpieniak01/releases/download/venom-portfolio-pl-2026-12-06-v2/venom-ci.pdf) |
 
 ## Trzy przykłady z projektu
 
