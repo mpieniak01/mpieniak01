@@ -18,6 +18,8 @@ Main direction:
 - **[Rider-Pi](https://github.com/mpieniak01/Rider-Pi)**: embedded control stack for a self-balancing robot.
 - **[Rider-Pc](https://github.com/mpieniak01/Rider-Pc)**: companion control server with heavier AI workloads offloaded from the robot.
 
+[**Venom & Rider-Pi technical portfolio (PL)**](./portfolio/venom/README.md) covers the platform architecture, the robot integration, and engineering case studies linked to code and pull requests.
+
 ---
 
 ### Research 
