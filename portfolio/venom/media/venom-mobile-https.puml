@@ -1,0 +1,22 @@
+@startuml
+title Mobilny Venom i synchronizacja aktywności
+skinparam shadowing false
+actor Operator
+participant "PWA na telefonie" as PWA
+participant "Prywatne proxy LAN" as Proxy
+participant "Wspólny Web\ni API Venoma" as API
+participant "Smart Life" as Smart
+participant "Life Dashboard" as Phone
+participant "Odbiornik HTTPS" as Receiver
+database "Baza aktywności" as Store
+Operator -> PWA : Czat 2.0 i Pilot
+PWA -> Proxy : HTTPS, Host i Origin
+Proxy -> API : Loopback, zweryfikowane wejście
+API -> Smart : Polecenie z dozwolonego originu
+Phone -> Receiver : HTTPS i podpis HMAC
+Receiver -> Store : Zapis prawidłowej partii
+PWA -> Proxy : Odczyt aktywności
+Proxy -> API : API panelu
+API -> Smart : Zakres ostatnich 24 godzin
+Smart -> Store : Odczyt pomiarów i czasu synchronizacji
+@enduml

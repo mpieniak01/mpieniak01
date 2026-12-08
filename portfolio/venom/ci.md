@@ -3,7 +3,7 @@
 **Venom · proces wytwarzania**<br>
 Przegląd konfiguracji i wyników · 6 grudnia 2026 · rewizja kodu `a37fb76d`
 
-[Spis dokumentów portfolio](README.md#dokumenty) · [Pobierz dokument w PDF](https://github.com/mpieniak01/mpieniak01/releases/download/venom-portfolio-pl-2026-12-06-v2/venom-ci.pdf)
+[Spis dokumentów portfolio](README.md#dokumenty) · [Pobierz dokument w PDF](https://github.com/mpieniak01/mpieniak01/releases/download/venom-portfolio-pl-2026-12-08-v3/venom-ci.pdf)
 
 ## Droga zmiany do main
 

@@ -2,7 +2,7 @@
 
 [Przegląd architektury](README.md) prowadzi przez platformę, moduły i urządzenie. Suplement opisuje wykonanie poleceń, połączenia, zależności kodu oraz tekstową rozmowę Direct jako studium jednej funkcji.
 
-[Pobierz suplement w PDF](https://github.com/mpieniak01/mpieniak01/releases/download/venom-portfolio-pl-2026-12-06-v2/venom-suplement-inzynierski.pdf)
+[Pobierz suplement w PDF](https://github.com/mpieniak01/mpieniak01/releases/download/venom-portfolio-pl-2026-12-08-v3/venom-suplement-inzynierski.pdf)
 
 ## Panel i granice systemu
 
@@ -51,6 +51,18 @@ Porównanie korzysta z tej samej metody AST dla obu rewizji. Pełny graf AST obe
 | **Rider i Smart Life → urządzenia i usługi** | Rider korzysta z API Pi, Smart Life z Home Assistanta oraz źródła pogody. Wykonanie i potwierdzony stan należą do właściwego wykonawcy. |
 
 [Diagram transportu](media/transport.png) · [Mapa integracji](media/integracje.png) · [Proxy wejściowe][proxy] · [Przygotowanie Studio Normal][studio]
+
+## Mobilny Venom i synchronizacja aktywności
+
+Mobilny Czat 2.0 i Pilot używają wspólnego Webu Venoma jako PWA działającej online. Prywatne proxy LAN kończy TLS i zachowuje Host oraz Origin. Rdzeń dopasowuje origin do konfiguracji hosta i portu po zweryfikowaniu wejścia proxy. Smart Life korzysta z tego samego kontraktu dla poleceń i odczytu aktywności.
+
+Life Dashboard wysyła dane do osobnego odbiornika HTTPS. Podpis HMAC uwierzytelnia wysyłkę, a aplikacja telefonu osobno ufa certyfikatowi odbiornika. Pilot odczytuje bazę aktywności i pokazuje oddzielnie czas pomiaru, synchronizacji z telefonu i odczytu panelu.
+
+![Dwie ścieżki HTTPS. Panel korzysta z prywatnego proxy i wspólnego Webu. Life Dashboard przekazuje podpisane dane do osobnego odbiornika.](media/venom-mobile-https.svg)
+
+Odbiór wdrożenia potwierdził HTTP 200 dla manifestu, Czatu 2.0, Pilota i odczytu aktywności. Obcy origin zwrócił 403. Odbiornik zwrócił 204 dla podpisanego sygnału testowego i 401 przy braku podpisu.
+
+[Źródło PlantUML](media/venom-mobile-https.puml) · [ADR-005](https://github.com/mpieniak01/Venom/blob/1d7227e1d945fcfe1e14c78e9ff53392b541eddb/docs/PL/adr/ADR-005-mobile-pwa-https.md) · [Smart Life #14](https://github.com/mpieniak01/venom-module-smart-life/pull/14)
 
 ## Studium jednej funkcji — Direct
 

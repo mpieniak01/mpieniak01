@@ -8,9 +8,9 @@ Projekt bada, jak połączyć modele i narzędzia w system, którego działanie 
 
 | Dokument | Zakres | PDF |
 | --- | --- | --- |
-| [Przegląd techniczny](#przegląd-architektury) | Czym jest Venom, jak współpracuje z Rider-Pi i jak dzielą odpowiedzialność. | [Pobierz PDF (12 stron)](https://github.com/mpieniak01/mpieniak01/releases/download/venom-portfolio-pl-2026-12-06-v2/venom-rider-pi-przeglad.pdf) |
-| [Suplement inżynierski](suplement.md) | Ścieżki wykonania, integracje, zależności rdzenia i studium Direct. | [Pobierz PDF (15 stron)](https://github.com/mpieniak01/mpieniak01/releases/download/venom-portfolio-pl-2026-12-06-v2/venom-suplement-inzynierski.pdf) |
-| [Jak Venom kontroluje jakość zmian](ci.md) | Testy lokalne, kontrole na GitHubie i studium PR #648. | [Pobierz PDF (6 stron)](https://github.com/mpieniak01/mpieniak01/releases/download/venom-portfolio-pl-2026-12-06-v2/venom-ci.pdf) |
+| [Przegląd techniczny](#przegląd-architektury) | Czym jest Venom, jak współpracuje z Rider-Pi i jak dzielą odpowiedzialność. | [Pobierz PDF (12 stron)](https://github.com/mpieniak01/mpieniak01/releases/download/venom-portfolio-pl-2026-12-08-v3/venom-rider-pi-przeglad.pdf) |
+| [Suplement inżynierski](suplement.md) | Ścieżki wykonania, integracje, zależności rdzenia i studium Direct. | [Pobierz PDF (16 stron)](https://github.com/mpieniak01/mpieniak01/releases/download/venom-portfolio-pl-2026-12-08-v3/venom-suplement-inzynierski.pdf) |
+| [Jak Venom kontroluje jakość zmian](ci.md) | Testy lokalne, kontrole na GitHubie i studium PR #648. | [Pobierz PDF (6 stron)](https://github.com/mpieniak01/mpieniak01/releases/download/venom-portfolio-pl-2026-12-08-v3/venom-ci.pdf) |
 
 ## Trzy przykłady z projektu
 
@@ -63,6 +63,8 @@ W scenariuszu demonstracyjnym operator odczytuje stan Pi. Klatka lub jej referen
 ![Sekwencja odczytu urządzenia, zapisu próbki i obliczeń zlecanych przez Pi](media/wspolpraca.png)
 
 Przykładowe stanowisko używało Windows i WSL 2 dla Venoma oraz fizycznego Raspberry Pi. **Migawka z 5 grudnia 2026** potwierdziła dostępność panelu, API Venoma i API Pi przez tunel SSH. Podgląd, inferencja na klatce i zapis próbki stanowią osobny scenariusz odbioru. Profile DEV i PROD mogą korzystać z tego samego hosta przy różnych konfiguracjach i danych. [Profile stanowiska][profiles]
+
+Mobilny Czat 2.0 i Pilot oraz odbiornik Health Connect opisuje [widok dwóch ścieżek HTTPS](suplement.md#mobilny-venom-i-synchronizacja-aktywności).
 
 ## Zaufanie i odporność
 
