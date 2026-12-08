@@ -1,0 +1,15 @@
+@startuml
+skinparam shadowing false
+skinparam defaultFontName DejaVu Sans
+skinparam defaultTextAlignment center
+start
+:make pr-fast / agent-pr-fast / pr-fast-local;
+if (Czy podano ENV_FILE?) then (tak)
+  :Użyj wskazanego pliku;
+else (nie)
+  :Użyj /dev/null\nUstawienia domyślne aplikacji;
+endif
+:Uruchom wybrane kontrole;
+:Zapisz wyniki i raporty;
+stop
+@enduml

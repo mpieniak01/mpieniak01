@@ -3,7 +3,7 @@
 **Venom · proces wytwarzania**<br>
 Przegląd konfiguracji i wyników · 6 grudnia 2026 · rewizja kodu `a37fb76d`
 
-[Spis dokumentów portfolio](README.md#dokumenty) · [Pobierz dokument w PDF](https://github.com/mpieniak01/mpieniak01/releases/download/venom-portfolio-pl-2026-12-08-v3/venom-ci.pdf)
+[Spis dokumentów portfolio](README.md#dokumenty) · [Pobierz dokument w PDF](https://github.com/mpieniak01/mpieniak01/releases/download/venom-portfolio-pl-2026-12-08-v4/venom-ci.pdf)
 
 ## Droga zmiany do main
 
@@ -29,6 +29,16 @@ Podczas commita skonfigurowane hooki sprawdzają format i lint oraz zgodność k
 | **Dowody i pominięcia** | Dobór i wynik trafiają do logu, a testy i pokrycie do raportów. Ścieżka szybkiego pokrycia wyłącza m.in. live model, ręczny LLM, Docker i performance. Przy wyniku bez mierzalnych linii obowiązuje osobna analiza zakresu zmiany. |
 
 **Przykład z PR #648.** Opis odbioru odnotowuje zaliczony `make pr-fast`, **3 777 zaliczonych testów backendu**, 9 pominiętych i **91,38% pokrycia zmienionych linii**. Próby celowane objęły osobno 396 przypadków. Te liczby pochodzą z opisu lokalnego odbioru. Wyniki końcowej rewizji GitHub są w sekcji [GitHub przed scaleniem](#github-przed-scaleniem). [Opis PR][pr] · [Dobór testów][selector] · [Progi pokrycia][coverage] · [Interpretacja wyniku bez pomiaru][falsegreen]
+
+## Izolacja konfiguracji bramki
+
+Cele `pr-fast`, `agent-pr-fast` i `pr-fast-local` domyślnie używają `ENV_FILE=/dev/null`, więc symulowane kontrole korzystają z ustawień domyślnych aplikacji. Jeśli test ma sprawdzić konkretny profil, można jawnie podać plik z powłoki albo w wywołaniu `make`.
+
+![Lokalna bramka używa jawnego ENV_FILE albo /dev/null, a następnie uruchamia wybrane kontrole.](media/venom-pr-fast-dotenv.svg)
+
+W próbie A/B tej samej selekcji **1098 przypadków** konfiguracja działającego profilu dała **45 niezaliczonych testów**. Z `ENV_FILE=/dev/null` przeszło **1098 testów**. Bramka pre-push zaliczyła **1139 testów**. Pokrycie zmienionych linii aplikacji oznaczono jako **N/A**, ponieważ zmiany objęły Make, test i dokumentację.
+
+[Źródło PlantUML](media/venom-pr-fast-dotenv.puml) · [Venom #656 i raport](https://github.com/mpieniak01/Venom/pull/656) · [Ponowione CI](https://github.com/mpieniak01/Venom/actions/runs/48162646470)
 
 ## GitHub przed scaleniem
 

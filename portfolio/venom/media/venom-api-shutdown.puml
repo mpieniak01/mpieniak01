@@ -1,0 +1,23 @@
+@startuml
+hide footbox
+skinparam shadowing false
+skinparam defaultFontName DejaVu Sans
+skinparam sequenceMessageAlign center
+skinparam ParticipantPadding 28
+
+participant "Launcher Venoma" as Launcher
+participant "Backend API" as API
+participant "Potomkowie API" as Children
+
+Launcher -> Launcher : Zapisz zweryfikowane\nuchwyty pidfd
+Launcher -> API : SIGTERM
+API -> Children : Zamknij zasoby\nwłasnego cyklu życia
+note over Launcher, API
+Czekaj na wyjście API do 23 s
+end note
+Launcher -> Launcher : Sprawdź zapisane uchwyty
+opt Potomkowie nadal działają
+  Launcher -> Children : SIGTERM do pozostałych
+end
+Launcher -> Launcher : Czekaj do 7 s
+@enduml

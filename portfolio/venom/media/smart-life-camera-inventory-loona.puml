@@ -1,0 +1,18 @@
+@startuml
+skinparam shadowing false
+skinparam defaultFontName DejaVu Sans
+skinparam linetype ortho
+skinparam defaultTextAlignment center
+
+rectangle "Inwentarz kamer\nSmart Life / Pilot" as Panel
+rectangle "Kamery Home Assistant\nTest obrazu lub odczyt stanu" as HA
+rectangle "Przeglądarka\nKamera lokalna lub wirtualna\nTest wybranego źródła" as Browser
+rectangle "Wcześniej wykryte źródło\nPonowne sprawdzenie dostępności" as Missing
+rectangle "Moduł Loona\nWspólna rezerwacja dla widoków" as Loona
+rectangle "Podgląd tylko przy rezerwacji\nSTOP czeka na stan operacji" as State
+Panel -down-> HA
+Panel -down-> Browser
+Panel -down-> Loona
+Browser -down-> Missing
+Loona -down-> State
+@enduml

@@ -1,0 +1,27 @@
+@startuml
+hide footbox
+skinparam shadowing false
+skinparam defaultFontName DejaVu Sans
+
+participant "Smart Life / Pilot" as Viewer
+participant "API Smart Life" as API
+participant "Adapter C500 Pro" as Adapter
+participant "FFmpeg" as Encoder
+participant "Home Assistant" as HA
+
+Viewer -> API : Otwórz podgląd
+API -> HA : Odczytaj stan kamery
+alt Podgląd dostępny
+  API -> Adapter : Uruchom sesję podglądu
+  Adapter -> Encoder : Strumień HEVC
+  Encoder -> API : Klatki JPEG
+  API --> Viewer : MJPEG przez HTTP
+  Viewer -> API : Zamknij podgląd
+  opt Ostatni odbiorca
+    API -> Adapter : Zakończ sesję
+    API -> Encoder : Zakończ kodowanie
+  end
+else Brak warunków do podglądu
+  API --> Viewer : Podgląd niedostępny
+end
+@enduml

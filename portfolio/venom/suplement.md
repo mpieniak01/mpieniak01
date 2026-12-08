@@ -2,7 +2,7 @@
 
 [Przegląd architektury](README.md) prowadzi przez platformę, moduły i urządzenie. Suplement opisuje wykonanie poleceń, połączenia, zależności kodu oraz tekstową rozmowę Direct jako studium jednej funkcji.
 
-[Pobierz suplement w PDF](https://github.com/mpieniak01/mpieniak01/releases/download/venom-portfolio-pl-2026-12-08-v3/venom-suplement-inzynierski.pdf)
+[Pobierz suplement w PDF](https://github.com/mpieniak01/mpieniak01/releases/download/venom-portfolio-pl-2026-12-08-v4/venom-suplement-inzynierski.pdf)
 
 ## Panel i granice systemu
 
@@ -63,6 +63,40 @@ Life Dashboard wysyła dane do osobnego odbiornika HTTPS. Podpis HMAC uwierzytel
 Odbiór wdrożenia potwierdził HTTP 200 dla manifestu, Czatu 2.0, Pilota i odczytu aktywności. Obcy origin zwrócił 403. Odbiornik zwrócił 204 dla podpisanego sygnału testowego i 401 przy braku podpisu.
 
 [Źródło PlantUML](media/venom-mobile-https.puml) · [ADR-005](https://github.com/mpieniak01/Venom/blob/1d7227e1d945fcfe1e14c78e9ff53392b541eddb/docs/PL/adr/ADR-005-mobile-pwa-https.md) · [Smart Life #14](https://github.com/mpieniak01/venom-module-smart-life/pull/14)
+
+## Kontrolowane zamykanie backendu
+
+Launcher zapisuje zweryfikowane uchwyty procesów API i jego potomków (Linux `pidfd`). Wysyła `SIGTERM` do właściciela API i czeka na jego wyjście do **23 sekund**. Backend może w tym czasie zamknąć zasoby zarządzane w swoim cyklu życia. Po wyjściu API albo po upływie limitu launcher sygnalizuje tych potomków, którzy nadal działają. Potem czeka na zamknięcie całej grupy do **7 sekund**.
+
+![Launcher najpierw wysyła SIGTERM do API, potem sygnalizuje pozostałych potomków.](media/venom-api-shutdown.svg)
+
+Raport PR opisuje 128 zaliczonych testów celowanych. W próbie z działającym Home Assistantem Recorder zamknął sesję po `api-stop`, SQLite `PRAGMA quick_check` zwróciło `ok`, a ponowny start przywrócił działanie Smart Life.
+
+[Źródło PlantUML](media/venom-api-shutdown.puml) · [Kod launchera](https://github.com/mpieniak01/Venom/blob/aaaec6e66351177fad481766fdc12b799dc58973/scripts/dev/runtime_teardown.py) · [Venom #654 i raport](https://github.com/mpieniak01/Venom/pull/654)
+
+## Kamery i podgląd w Smart Life
+
+### Podgląd i sterowanie C500 Pro
+
+Smart Life i Pilot otwierają podgląd przez API modułu. API weryfikuje konfigurację podglądu i odczytuje stan zasilania w Home Assistant. Adapter C500 Pro dostarcza wideo HEVC, FFmpeg przetwarza je na klatki JPEG, a API przesyła je jako MJPEG. Po odłączeniu ostatniego odbiorcy moduł kończy pracę adaptera i kodera.
+
+![Podgląd C500 Pro od otwarcia w panelu po zamknięcie po odłączeniu ostatniego odbiorcy.](media/smart-life-c500-preview.svg)
+
+Panel udostępnia obrót i cyfrowy zoom podglądu. Konfiguracja encji Home Assistanta określa dostępność zapisanych pozycji, patrolu, śledzenia człowieka i trybu nagrywania. Odbiór fizycznej C500 Pro obejmował podgląd, obrót i powrót do zapisanej pozycji. Raport odnotowuje też 160 zaliczonych testów modułu oraz 90,68% pokrycia.
+
+[Źródło PlantUML](media/smart-life-c500-preview.puml) · [Kod strumienia](https://github.com/mpieniak01/venom-module-smart-life/blob/c5bd0c0387120de7150a884cda020a6adcba20ba/venom_module_smart_home/api/camera_live.py) · [Smart Life #12 i raport](https://github.com/mpieniak01/venom-module-smart-life/pull/12)
+
+### Inwentarz kamer i wspólna rezerwacja Loony
+
+Inwentarz zestawia kamery Home Assistant z lokalnymi i wirtualnymi źródłami widocznymi w przeglądarce. Przy dostępnym źródle można przetestować obraz. Kafelek rozwija się, gdy podgląd otrzyma obraz. Stan podglądu i zoomu jest niezależny dla źródeł. Przy wcześniejszym wpisie bez aktualnie wykrytej kamery panel ponownie sprawdza dostępność.
+
+![Inwentarz rozróżnia kamery Home Assistant, źródła przeglądarki i podgląd Loony dostępny podczas rezerwacji.](media/smart-life-camera-inventory-loona.svg)
+
+Smart Life korzysta z rezerwacji współdzielonej z modułem Loona. Podgląd jest dostępny podczas aktywnej rezerwacji. Panel obsługuje jej zwolnienie i STOP. Po STOP odpytuje stan operacji i potwierdza sukces dopiero po stanie `completed`. Błąd, anulowanie lub upływ limitu kończą oczekiwanie.
+
+Raport opisuje 162 zaliczone testy lokalne, typecheck oraz ESLint. Próby przeglądarkowe objęły obraz USB i Home Assistant, źródła niedostępne oraz rezerwację z atrapą API Loony.
+
+[Źródło PlantUML](media/smart-life-camera-inventory-loona.puml) · [Smart Life #13 i raport](https://github.com/mpieniak01/venom-module-smart-life/pull/13) · [Wspólna rezerwacja w Loona #4](https://github.com/mpieniak01/venom-module-loona/pull/4)
 
 ## Studium jednej funkcji — Direct
 
